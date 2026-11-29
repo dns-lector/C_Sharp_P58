@@ -13,8 +13,14 @@ namespace C_Sharp_P58.Intro
             {
                 // Потенційно небезпечний код (який може завершитись винятком)
                 // вміщують у блок try
+                // Factor(0, 0);  // ArgumentOutOfRangeException: Argument must be positive (Parameter 'from')
+                // Винятки не накопичуються, перший, що виникає, зупиняє подальшу роботу 
+                // Factor(1, 0);  // ArgumentOutOfRangeException: Argument must be positive (Parameter 'to')
+                // Factor(2, 1);  // ArgumentException: Argument 'to' must not be smaller than 'from'
+                // Factor(1, 20);  // OverflowException: Integer overflow
+                Console.WriteLine(Factor(1,10));
             }
-            catch(ArgumentOutOfRangeException ex)                         // блоки catch відповідають 
+            catch (ArgumentOutOfRangeException ex)                        // блоки catch відповідають 
             {                                                             // за оброблення винятків
                 Console.WriteLine(                                        // Блоків може бути багато,
                     $"ArgumentOutOfRangeException: {ex.Message}");        // кожен зі своїм типом
@@ -42,12 +48,12 @@ namespace C_Sharp_P58.Intro
             if(from <= 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(from), 
-                    $"Argument '{nameof(from)}' must be positive");
+                    $"Argument must be positive");
             }
             if (to <= 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(to), 
-                    $"Argument '{nameof(to)}' must be positive");
+                    $"Argument must be positive");
             }
             if(from > to)
             {
