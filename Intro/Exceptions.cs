@@ -9,7 +9,61 @@ namespace C_Sharp_P58.Intro
         public void Run()
         {
             Console.WriteLine("Винятки, обробка виняткових ситуацій (Exception Handling)");
-            throw new Exception();
+            try
+            {
+                // Потенційно небезпечний код (який може завершитись винятком)
+                // вміщують у блок try
+            }
+            catch(ArgumentOutOfRangeException ex)                         // блоки catch відповідають 
+            {                                                             // за оброблення винятків
+                Console.WriteLine(                                        // Блоків може бути багато,
+                    $"ArgumentOutOfRangeException: {ex.Message}");        // кожен зі своїм типом
+            }                                                             // винятків. Спрацьовує
+            catch(ArgumentException ex)                                   // тільки один - перший, тип
+            {                                                             // якого зводиться до винятку
+                Console.WriteLine($"ArgumentException: {ex.Message}");    // (є типом або батьківським
+            }                                                             // типом для винятку), тому 
+            catch(OverflowException ex)                                   // порядок блоків: від дочірніх
+            {                                                             // до батьківських типів.
+                Console.WriteLine($"OverflowException: {ex.Message}");    // Останнім іде максимально 
+            }                                                             // загальний - Exception
+            catch (Exception ex)                                          // Якщо якийсь з блоків виконується,
+            {                                                             // то виняткова ситуація скасовується
+                Console.WriteLine($"Undefined Exception: {ex.Message}");  // і програма продовжує роботу.
+            }                                                             // Якщо ні, то вся програма завершує
+            finally                                                       // роботу в аварійному режимі.
+            {                                                             // Блок finally виконується завжди
+                Console.WriteLine("Finally");                             // як при нормальному виконанні, 
+            }                                                             // так і при винятку.
+        }
+
+        private int Factor(int from, int to)
+        {
+            if(from <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(from), 
+                    $"Argument '{nameof(from)}' must be positive");
+            }
+            if (to <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(to), 
+                    $"Argument '{nameof(to)}' must be positive");
+            }
+            if(from > to)
+            {
+                throw new ArgumentException(
+                    $"Argument '{nameof(to)}' must not be smaller than '{nameof(from)}'");
+            }
+            long res = 1;
+            for (int i = from; i <= to; ++i)
+            {
+                res *= i;
+                if(res > int.MaxValue)
+                {
+                    throw new OverflowException("Integer overflow");
+                }
+            }
+            return (int)res;
         }
     }
 }
