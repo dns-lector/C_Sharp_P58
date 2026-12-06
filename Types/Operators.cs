@@ -12,6 +12,17 @@ namespace C_Sharp_P58.Types
             Fraction a = new(1, 3);
             Fraction b = new(1, 5);
             Console.WriteLine($"{a} + {b} = {a+b}");
+            Fraction f0 = new();
+            if(f0)  // перевантаження оп. true/false дозволяє вміщувати дроби до умовного оператора
+            {
+                Console.WriteLine($"{f0} сприймається як true");
+            }
+            else
+            {
+                Console.WriteLine($"{f0} сприймається як false");
+            }
+            a[0] = 2;
+            Console.WriteLine($"a = {a}: a[0] = {a[0]}, a[1] = {a[1]}");
         }
     }
 
@@ -58,8 +69,31 @@ namespace C_Sharp_P58.Types
             Numerator = f1.Numerator * f2.Denominator + f2.Numerator * f1.Denominator,
             Denominator = f1.Denominator * f2.Denominator
         };
-        
-        
+
+        // Деякі оператори МАЮТЬ перевантажуватись парами
+        public static bool operator true(Fraction f) => f.Numerator != 0;
+        public static bool operator false(Fraction f) => f.Numerator == 0;
+
+        // оператор [] замінено на indexer
+        public int this[int index]
+        {
+            get => index switch
+            {
+                0 => Numerator,
+                1 => Denominator,
+                _ => throw new IndexOutOfRangeException()
+            };
+
+            set
+            {
+                switch (index)
+                {
+                    case 0: Numerator = value; break;
+                    case 1: Denominator = value; break;
+                    default: throw new IndexOutOfRangeException();
+                }
+            }
+        }
     }
 }
 /* Перевантаження операторів
