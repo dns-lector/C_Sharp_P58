@@ -16,6 +16,14 @@ namespace C_Sharp_P58.Types
             Console.WriteLine(w);
             w += 1000;
             Console.WriteLine(w);
+            Worker w2 = new() { Name = "Jim Wite", Salary = 11000 };
+            Worker w3 = new() { Name = "Jane Red", Salary = 12000 };
+
+            if(w == w2)  Console.WriteLine($"{w} == ${w2}"); 
+            else Console.WriteLine($"{w} != ${w2}");
+
+            if(w == w3)  Console.WriteLine($"{w} == ${w3}"); 
+            else Console.WriteLine($"{w} != ${w3}");
         }
     }
     internal class Worker
@@ -26,8 +34,10 @@ namespace C_Sharp_P58.Types
 
         public void operator +=(double value)  // Починаючи з C# 14 (.NET 10) дозволяється
         {                                      // окреме перевантаження операторів композитного
-            Salary += value;                   // присвоювання (+=, -+, ...). У їх оголошенні
+            Salary += value;                   // присвоювання (+=, -=, ...). У їх оголошенні
         }                                      // немає static
+        public static bool operator ==(Worker w1, Worker w2) => w1.Salary == w2.Salary;
+        public static bool operator !=(Worker w1, Worker w2) => !(w1 == w2);
 
     }
 }
