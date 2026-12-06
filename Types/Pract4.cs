@@ -1,0 +1,34 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace C_Sharp_P58.Types
+{
+    internal class Pract4
+    {
+        public void Run()
+        {
+            Task1();
+        }
+        private void Task1()
+        {
+            Worker w = new() { Name = "John Doe", Salary = 10000 };
+            Console.WriteLine(w);
+            w += 1000;
+            Console.WriteLine(w);
+        }
+    }
+    internal class Worker
+    {
+        public String Name { get; set; }
+        public double Salary { get; set; }
+        public override string ToString() => $"{Name}, ₴{Salary}";
+
+        public void operator +=(double value)  // Починаючи з C# 14 (.NET 10) дозволяється
+        {                                      // окреме перевантаження операторів композитного
+            Salary += value;                   // присвоювання (+=, -+, ...). У їх оголошенні
+        }                                      // немає static
+
+    }
+}
+// https://materials.itstep.org/content/98176263-80fc-4914-9a38-ea6763d3a9ce/uk
