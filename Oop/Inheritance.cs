@@ -18,8 +18,30 @@ namespace C_Sharp_P58.Oop
             {
                 Console.WriteLine(worker);
             }
+            Passport[] passports =
+            {
+                new Passport("Petrovych", "AB123456"),
+                new Passport("Lukych", "CD654321", new DateOnly(2000,12,31)),
+            };
         }
     }
+
+    class Passport
+    {
+        public String Name { get; set; } = null!;
+        public String Number { get; set; } = null!;
+        public DateOnly IssuedAt { get; set; }
+
+        public Passport(String name, String number, DateOnly? issuedAt = null)
+        {
+            Name = name;
+            Number = number;
+            IssuedAt = issuedAt ?? DateOnly.FromDateTime(DateTime.Today);
+        }
+
+        public override string ToString() => $"{Name}, number: {Number}, iat: {IssuedAt}";
+    }
+
 
     class Worker
     {
