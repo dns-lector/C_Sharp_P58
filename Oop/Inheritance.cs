@@ -18,11 +18,15 @@ namespace C_Sharp_P58.Oop
             {
                 Console.WriteLine(worker);
             }
+            Console.WriteLine("---------------------");
             Passport[] passports =
             {
                 new Passport("Petrovych", "AB123456"),
                 new Passport("Lukych", "CD654321", new DateOnly(2000,12,31)),
+                new ForeignPassport("Tarasych", "FP001122", visas: ["Germany", "Italy"]),
+                new ForeignPassport("Mikhalych", "FP221100", new DateOnly(2000,12,31), ["France", "Greece"]),
             };
+            foreach(var pass in passports) { Console.WriteLine(pass); }
         }
     }
 
@@ -40,6 +44,17 @@ namespace C_Sharp_P58.Oop
         }
 
         public override string ToString() => $"{Name}, number: {Number}, iat: {IssuedAt}";
+    }
+
+    class ForeignPassport : Passport
+    {
+        public String[] Visas { get; set; } = [];
+        public ForeignPassport(String name, String number, DateOnly? issuedAt = null, String[]? visas = null)
+            : base(name, number, issuedAt)
+        {
+            Visas = visas ?? [];
+        }
+        public override string ToString() => $"{base.ToString()}, visas: {String.Join(',', Visas)}";
     }
 
 
