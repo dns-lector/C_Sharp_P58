@@ -8,7 +8,16 @@ namespace C_Sharp_P58.Oop
     {
         public void Run()
         {
-
+            Worker[] workers =
+            {
+                new Builder("Petrovych", 50000),
+                new Sailor("Palych", 100000),
+                new Builder("Sanych", 55000),
+            };
+            foreach(var worker in workers)
+            {
+                Console.WriteLine(worker);
+            }
         }
     }
 
@@ -32,6 +41,13 @@ namespace C_Sharp_P58.Oop
     {
         public Builder(String name, double salary) 
             : base(name, "Builder", salary)
+        { }
+    }
+
+    class Sailor : Worker
+    {
+        public Sailor(String name, double salary)
+            : base(name, nameof(Sailor), salary)
         { }
     }
 
