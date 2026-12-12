@@ -12,6 +12,32 @@ namespace C_Sharp_P58.Oop
         }
     }
 
+    class Worker
+    {
+        public String Name { get; set; } = null!;
+        public double Salary { get; set; }
+        public String Title { get; set; } = null!;
+
+        public Worker(String name, String title, double salary)
+        {
+            Name = name;
+            Title = title;
+            Salary = salary;
+        }
+
+        public override string ToString() => $"{Name}, the {Title}, salary - ₴{Salary}";
+    }
+    
+    class Builder : Worker
+    {
+        public Builder(String name, double salary) 
+            : base(name, "Builder", salary)
+        { }
+    }
+
+
+
+
     internal class Product
     {
         private String _name = "";
@@ -20,6 +46,10 @@ namespace C_Sharp_P58.Oop
         public Product(String name)
         {
             _name = name;
+        }
+        public override string ToString()
+        {
+            return Name;
         }
     }
 
@@ -38,13 +68,28 @@ namespace C_Sharp_P58.Oop
             this.Manufacturer = manufacturer;
             // base.Name = name; // base - аналог this тільки для звернення до батьківського класу
         }
+        public override string ToString()
+        {
+            return Name + Manufacturer;
+        }
     }
 }
 /* Product [Product(name) ->{_name}, Name]
  * 
- *                          
- * Laptop:Product         /-----------------------------\
- * [ [Product(name) ->{_name}, Name] Manufacturer Laptop() ]
+ * Laptop:Product 
+ *             через відкриті методи/конструктори є доступ до приват полів
+ *           /<------------------------------------------<-\  
+ *          /               доступ до приват недозволено    \
+ *         /              /<--------------------------<-\    \
+ * [ [Product(name) ->{_name}<-Name] Manufacturer Laptop():base(name) ]
+ *    <-------- base ------------->  <------ this ------->
+ *    
+ *    
+ * Product [Product(name) ->{_name}, Name, ToString()]   
+ * Laptop:Product 
+ * [ [Product(name) ->{_name}, Name, ToString()] Manufacturer, Laptop(), ToString() ]
+ *                                      |                                   |
+ *                                      base.ToString()                   this.ToString()
  */
 /* ООП - об'єктно-орієнтована парадигма програмування
  * Центральне поняття - об'єкт - поєднання властивостей та поведінки.
