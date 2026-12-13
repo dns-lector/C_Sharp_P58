@@ -10,11 +10,20 @@ namespace C_Sharp_P58.Oop
         public void Run()
         {
             Array arr = new() { Data = [1, 2, 3, 4, 5] };
+            String addon;
+            if (arr is IMath math)
+            {
+                addon = $" min: {math.Min()}, max: {math.Max()}, avg: {
+                    math.Avg():F2}, includes 3: {
+                    math.Search(3)}, includes 7: {math.Search(7)}";
+            }
+            else addon = " -- END OF MESSAGE --";
+
             if(arr is IOutput otp)
             {
                 otp.Show();
                 Console.WriteLine();
-                otp.Show("--END OF MESSAGE--");
+                otp.Show(addon);
             }
             else
             {
@@ -45,8 +54,7 @@ namespace C_Sharp_P58.Oop
 
         public int Min() => Data.Min();
 
-        public bool Search(int valueToSearch) =>
-            Data.Any(x => x == valueToSearch);
+        public bool Search(int valueToSearch) => Data.Any(x => x == valueToSearch);
 
         public void Show()
         {
