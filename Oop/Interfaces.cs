@@ -6,6 +6,37 @@ namespace C_Sharp_P58.Oop
 {
     internal class Interfaces
     {
+        public void Run()
+        {
+            // за інтерфейсами можна типізувати
+            IPublication[] publications = [
+                new Post() { Content="Hello" },
+                new Message() { Text="Hi" },
+            ];
+            foreach (var publication in publications)
+            {
+                publication.
+            }
+        }
+    }
+
+    interface IPrintable
+    {
+        void Print();
+    }
+    interface IPublication { }  // marker - no methods
+
+    class Message : IPrintable, IPublication
+    {
+        public String Text { get; set; } = "";
+        public void Print()
+        {
+            Console.WriteLine(Text);
+        }
+    }
+    class Post : IPublication
+    {
+        public String Content { get; set; } = "";
     }
 }
 /* Інтерфейси в ООП - різновид абстрактних класів у яких
@@ -25,4 +56,16 @@ namespace C_Sharp_P58.Oop
  * - інтерфейси-маркери: позначають наявність у класів 
  *     (об'єктів) певної властивості. Такі інтерфейси можуть
  *     взагалі не мати методів, слугувати лише маркером.
+ *     
+ * Інтерфейси можна як спадкувати, так і реалізовувати
+ * - спадкування інтерфейсів - створення нових інтерфейсів
+ *    (залишення абстракції)
+ * - реалізація (імплементація) - створення класів (зняття
+ *    абстракції)
+ *    
+ * Один клас може реалізовувати довільну кількість
+ * інтерфейсів (а спадкувати тільки один клас).
+ * Оскільки оператори спадкування та імплементації не 
+ * розрізняються ":", для відмінності імена інтерфейсів
+ * починають з "І"
  */
