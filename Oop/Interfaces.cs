@@ -15,7 +15,14 @@ namespace C_Sharp_P58.Oop
             ];
             foreach (var publication in publications)
             {
-                publication.
+                // типізація через інтерфейс дає доступ
+                // тільки до тих методів, що є в інтерфейсі
+                // (при порожньому інтерфейсі - нічого)
+                // Необхідно здійснювати перетворення типів
+                if(publication is IPrintable prn)
+                {
+                    prn.Print();
+                }
             }
         }
     }
