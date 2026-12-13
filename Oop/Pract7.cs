@@ -9,7 +9,7 @@ namespace C_Sharp_P58.Oop
     {
         public void Run()
         {
-            Array arr = new() { Data = [1, 2, 3, 4, 5] };
+            Array arr = new() { Data = [6, 1, 2, 0, 3, 4, 5] };
             String addon;
             if (arr is IMath math)
             {
@@ -24,10 +24,18 @@ namespace C_Sharp_P58.Oop
                 otp.Show();
                 Console.WriteLine();
                 otp.Show(addon);
+                Console.WriteLine();
             }
             else
             {
                 Console.WriteLine("Object does not implement IOutput");
+            }
+
+            if(arr is ISort srt)
+            {
+                srt.SortDesc();
+                arr.Show(" -- DESC --");
+                Console.WriteLine();
             }
         }
     }
@@ -44,7 +52,13 @@ namespace C_Sharp_P58.Oop
         float Avg(); // — повертає середньоарифметичне;
         bool Search(int valueToSearch); // — шукає valueSearch всередині контейнера даних.Повертає true, якщо значення знайдено.Повертає false, якщо значення не знайдено.
     }
-    class Array : IOutput, IMath
+    interface ISort
+    {
+        void SortAsc();  // — сортування за зростанням;
+        void SortDesc();  // — сортування за спаданням;
+        void SortByParam(bool isAsc);  // — сортування залежно від переданого параметра.
+    }
+    class Array : IOutput, IMath, ISort
     {
         public int[] Data { get; set; } = [];
 
@@ -65,6 +79,21 @@ namespace C_Sharp_P58.Oop
         {
             Show();
             Console.Write(addon);
+        }
+
+        public void SortAsc()
+        {
+            Data.Sort();
+        }
+
+        public void SortByParam(bool isAsc)
+        {
+            if (isAsc) SortAsc(); else SortDesc();
+        }
+
+        public void SortDesc()
+        {
+            Data.Sort((a,b) => b.CompareTo(a));
         }
     }
 }
