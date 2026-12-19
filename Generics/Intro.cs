@@ -17,6 +17,16 @@ namespace C_Sharp_P58.Generics
             Console.WriteLine( Max<int>(1,2,3,4) );
             Console.WriteLine( Max<int>(2,3,4) );
             Console.WriteLine( Max<int>( [2,3,4] ) );
+
+            Console.WriteLine( Sum<int>(1,2,3,4,5) );
+            Console.WriteLine( Sum<string>("1","2","3","4","5") );
+            Console.WriteLine("--------------------------");
+            Stack<int> stack = new();
+            stack.Push(10);
+            stack.Push(20);
+            stack.Push(30);
+            try { while(true) Console.WriteLine(stack.Pop()); }
+            catch { Console.WriteLine("--- END ---"); }
         }
 
         // узагальнена функція, що повертає перший аргумент
@@ -45,7 +55,17 @@ namespace C_Sharp_P58.Generics
             }
             return max;
         }
-        
+
+        public T Sum<T>(params T[] args)
+        {
+            dynamic s = (dynamic)args[0]!;
+            foreach (T x in args.Skip(1))
+            {
+                s += (dynamic)x!;
+            }
+            return s;
+        }
+
     }
 }
 /* Generic - узагальнене програмування
