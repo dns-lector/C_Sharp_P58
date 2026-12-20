@@ -22,10 +22,11 @@ namespace C_Sharp_P58.Generics
             Execute(PrintHello, () => Console.WriteLine("Anonymous method") );
             Console.WriteLine("------------------------------");
             var (bestIndex, res) = BestStrategy(
-                [1, 2, 3, 4, 5, 1, 2, 3], 
+                [1, 1], 
                 [
                     MeanArithmetic,
                     MeanHarmonic,
+                    (data) => data.Length % 2 == 0 ? data.Sum() : data.Average(),
                 ]
             );
             Console.WriteLine($"Індекс найкращої стратегії - {bestIndex} з рез-том {res}");
