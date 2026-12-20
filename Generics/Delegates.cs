@@ -20,6 +20,15 @@ namespace C_Sharp_P58.Generics
             Execute(PrintHello);
             // окрім постійних методів делегатом може бути анонімний метод (лямбда)
             Execute(PrintHello, () => Console.WriteLine("Anonymous method") );
+            Console.WriteLine("------------------------------");
+            var (bestIndex, res) = BestStrategy(
+                [1, 2, 3, 4, 5, 1, 2, 3], 
+                [
+                    MeanArithmetic,
+                    MeanHarmonic,
+                ]
+            );
+            Console.WriteLine($"Індекс найкращої стратегії - {bestIndex} з рез-том {res}");
         }
         private void PrintHello()
         {
@@ -34,10 +43,32 @@ namespace C_Sharp_P58.Generics
                 action();  // або  action.Invoke();
             }
         }
-    }
+
+        delegate double Strategy(int[] data);
+        private (int, double) BestStrategy(int[] data, params Strategy[] strategies)
+        {
+            int n = 0;
+            double res = strategies[0](data);
+            for (int i = 1; i < strategies.Length; i++)
+            {
+                double r = strategies[i](data);
+                if(r > res)
+                {
+                    res = r;
+                    n = i;
+                }
+            }
+            return (n, res);
+        }
+        private double MeanArithmetic(int[] data) => (double) data.Sum() / data.Length;
+        private double MeanHarmonic(int[] data) => data.Length / data.Select(x => 1.0 / x).Sum();
+    }    
 }
 /* Делегати
  * Делегати - типізація методів
  * оголошення делегату задає назву типу, який відповідає за сигнатуру методів:
  * які результати повертаються та які параметри приймаються
+ * 
+ * Патерн "Стратегія" - вибір найкращої стратегії з наявних
+ * за певним критерієм, наприклад, за найбільшим результатом
  */
