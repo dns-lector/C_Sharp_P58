@@ -10,7 +10,12 @@ namespace C_Sharp_P58.Generics
 
         public void Run()
         {
-
+            MessagePrinter[] printers = [PrintLower, PrintUpper];
+            String message = "Hello, World!";
+            Console.WriteLine($"Зареєстровано принтерів: {printers.Length}");
+            Console.WriteLine("Який використати?");
+            int choice = Convert.ToInt32(Console.Read() - '0');
+            printers[choice - 1](message);
         }
 
         private void PrintUpper(String message)
